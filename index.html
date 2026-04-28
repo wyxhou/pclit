@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post Colonial Literature — Exam Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --surface: #fffef9;
+    --surface2: #eee8d5;
+    --border: #c8b89a;
+    --accent: #8b2e2e;
+    --accent2: #2e5c8b;
+    --text: #1a1410;
+    --text-muted: #6b5c4c;
+    --tag-bg: #f0e6d0;
+    --tag-text: #6b3a1f;
+    --mark: #c8a84b;
+    --mark-light: #f5edd0;
+  }
+  [data-theme="dark"] {
+    --bg: #0f0d0b;
+    --surface: #1a1613;
+    --surface2: #242018;
+    --border: #3d3428;
+    --accent: #d4706f;
+    --accent2: #6a9fd4;
+    --text: #e8dfd0;
+    --text-muted: #9a8a78;
+    --tag-bg: #2a2018;
+    --tag-text: #d4a06a;
+    --mark: #c8a84b;
+    --mark-light: #2a2415;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+    font-size: 15px;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .header-left p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+  .toggle-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  .toggle-btn:hover { background: var(--border); }
+
+  /* NAV */
+  nav {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 2rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.7rem;
+    border-radius: 3px;
+    transition: all 0.15s;
+    background: var(--surface);
+    letter-spacing: 0.04em;
+  }
+  nav a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* MAIN */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* SECTION */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+  .section-header {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-header:hover { filter: brightness(0.97); }
+  .section-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--text);
+    flex: 1;
+  }
+  .section-toggle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+  }
+  .section-body {
+    padding: 1.5rem;
+  }
+  .section-body.collapsed { display: none; }
+
+  /* MARKS */
+  .marks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .marks-card {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .marks-card-header {
+    background: var(--accent);
+    color: white;
+    padding: 0.5rem 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .marks-card-header.blue { background: var(--accent2); }
+  .marks-card-header.gold { background: var(--mark); }
+  .marks-card-body {
+    padding: 0.8rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .marks-card-body ul { padding-left: 1.1rem; }
+  .marks-card-body li { margin-bottom: 0.3rem; }
+
+  /* CONTENT ELEMENTS */
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--accent);
+    margin: 1.2rem 0 0.5rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3:first-child { margin-top: 0; }
+  p { margin-bottom: 0.8rem; font-size: 0.9rem; }
+  ul, ol { padding-left: 1.3rem; margin-bottom: 0.8rem; }
+  li { font-size: 0.9rem; margin-bottom: 0.2rem; }
+  strong { color: var(--accent); font-weight: 600; }
+  em { color: var(--accent2); font-style: italic; }
+
+  /* TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.15rem 0.5rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* QUOTE */
+  .quote {
+    border-left: 3px solid var(--accent);
+    padding: 0.6rem 1rem;
+    margin: 0.8rem 0;
+    background: var(--mark-light);
+    border-radius: 0 4px 4px 0;
+  }
+  .quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    margin: 0;
+    color: var(--text);
+  }
+  .quote-attr {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ANSWER TEMPLATE */
+  .answer-template {
+    background: var(--surface2);
+    border: 1px dashed var(--border);
+    border-radius: 5px;
+    padding: 1rem;
+    margin: 0.8rem 0;
+  }
+  .answer-template-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .answer-template-label::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.2rem 0;
+  }
+
+  /* INTRO BOX */
+  .intro-box {
+    background: var(--mark-light);
+    border: 1px solid var(--mark);
+    border-radius: 5px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  .intro-box p { margin: 0; font-size: 0.88rem; }
+
+  /* COMPARE TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.8rem 0;
+    font-size: 0.85rem;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  td {
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: var(--surface2); }
+
+  /* CHARACTERS */
+  .char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.8rem; margin: 0.8rem 0; }
+  .char-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.7rem;
+    background: var(--surface2);
+  }
+  .char-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .char-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <h1>Post Colonial Literature</h1>
+    <p>Mount Carmel College · Semester VI · Exam Notes · 60 Marks</p>
+  </div>
+  <button class="toggle-btn" onclick="toggleTheme()" id="themeBtn">☀ Light Mode</button>
+</header>
+
+<nav>
+  <a href="#intro">1. Intro to Colonialism</a>
+  <a href="#parker">2. Parker & Starkey</a>
+  <a href="#tempest">3. A Tempest</a>
+  <a href="#river">4. The River Between</a>
+  <a href="#algiers">5. Battle of Algiers</a>
+  <a href="#tips">Exam Tips</a>
+</nav>
+
+<main>
+
+  <!-- EXAM STRUCTURE -->
+  <div class="section">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-num">📋 Paper Pattern</span>
+      <span class="section-title">Exam Structure Overview</span>
+      <span class="section-toggle">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="marks-grid">
+        <div class="marks-card">
+          <div class="marks-card-header">PART A — 2×15 = 30 Marks</div>
+          <div class="marks-card-body">
+            <strong>Answer any TWO</strong> of the following (15 marks each).<br><br>
+            Expect long essay questions on: colonial education, Une Tempête as critique, Achebe on Conrad, García Márquez on Latin America — but your portions are only <em>A Tempest, River Between, Battle of Algiers, Introductions</em>. Prepare all 5 portions as Part A essays.
+          </div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header blue">PART B — 3×10 = 30 Marks</div>
+          <div class="marks-card-body">
+            <strong>Answer any THREE</strong> of the following (10 marks each).<br><br>
+            Medium-length answers. Expect questions on Parker & Starkey's definition, Battle of Algiers' portrayal of resistance, A Tempest's Caliban, River Between's themes.
+          </div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header gold">PART C (2024 pattern) — 2×10 = 20 Marks</div>
+          <div class="marks-card-body">
+            <strong>Answer any TWO</strong> long essay questions (10 marks each).<br><br>
+            2025 paper shows Part B as 3×10. Check your current pattern. Prepare for texts to repeat — same text can appear in Part A, B, or C.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: INTRO TO COLONIALISM -->
+  <div class="section" id="intro">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-num">01</span>
+      <span class="section-title">General Introduction to Colonialism & Postcolonialism</span>
+      <span class="section-toggle">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="intro-box">
+        <p><strong>Source texts:</strong> Kozlowski, Leela Gandhi, Ashcroft et al. (<em>The Empire Writes Back</em>), Daniel Butt (University of Bristol). Your notes from <em>PCLitIntroductions.pdf</em>.</p>
+      </div>
+
+      <h3>Key Definitions — Learn These Exactly</h3>
+      <div class="marks-grid">
+        <div class="marks-card">
+          <div class="marks-card-header">Colonialism</div>
+          <div class="marks-card-body">According to <strong>Kozlowski</strong>, colonialism is "the extension of a country's rule to lands beyond its own borders." The parent country = <em>coloniser</em>; the controlled = <em>colonised</em>.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header">Decolonisation</div>
+          <div class="marks-card-body">The act of getting rid of the coloniser. The process of freeing a colony. Its aim is to <em>restore independence</em> to a colony.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header">Postcolonialism</div>
+          <div class="marks-card-body">The academic study of colonialism. According to <strong>Leela Gandhi</strong>, it is "a disciplinary project devoted to the academic task of revisiting, remembering, and crucially, interrogating the colonial past."</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header">Hybridity</div>
+          <div class="marks-card-body">The integration (or mingling) of cultural signs and practices from both colonising and colonised cultures. Also: <em>double consciousness</em> — one is educated in the coloniser's system and can no longer fully identify with their native culture.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header">Diaspora</div>
+          <div class="marks-card-body">A dispersion of people from their original homeland. Linked to hybridity — displaced peoples can neither return home nor fully assimilate. E.g., West African diaspora in the Caribbean.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header">Otherness</div>
+          <div class="marks-card-body">A central concept in postcolonial theory. The colonised are constructed as "other" — inferior, irrational, chaotic — to justify colonial domination. (Manichean allegory — Abdul Jan Mohamed.)</div>
+        </div>
+      </div>
+
+      <h3>Two Types of Colonies</h3>
+      <table>
+        <tr><th>Settler Colonies</th><th>Dependencies</th></tr>
+        <tr><td>Colonists move permanently. Culture, religion, language of the colonised is displaced. People may be eliminated or enslaved.</td><td>Few colonists move permanently. Total displacement not possible. But minority groups within the colony may be displaced.</td></tr>
+      </table>
+
+      <h3>Evolution of Colonial Literature (Ashcroft et al.)</h3>
+      <ul>
+        <li><strong>Stage 1:</strong> Literature produced <em>by the colonisers</em>. They described the colony (nature, people, culture) but always showed the parent country as superior.</li>
+        <li><strong>Stage 2:</strong> Literature produced by the <em>colonised</em>, but under the supervision of colonists. Native writers had to seek approval from colonial masters. They were made to feel "special" — but were still controlled.</li>
+        <li><strong>Postcolonial Literature:</strong> Replaces the coloniser's language with discourse suited to the colonial experience. Uses <em>abrogation</em> and <em>appropriation</em>.</li>
+      </ul>
+
+      <h3>Abrogation and Appropriation</h3>
+      <div class="marks-grid">
+        <div class="marks-card">
+          <div class="marks-card-header">Abrogation</div>
+          <div class="marks-card-body">The <strong>refusal</strong> to accept the coloniser's language as the centre or the norm. Rejects the idea of "standard language" imposed by colonial power.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header">Appropriation</div>
+          <div class="marks-card-body">The coloniser's language is <strong>adapted</strong> and given a new identity. Used to describe the colonial experience — turned into a weapon against the coloniser. According to <strong>Raja Rao</strong>: "to convey in a language that is not one's own the spirit that is one's own."</div>
+        </div>
+      </div>
+
+      <h3>Three Characteristics of Colonialism (Daniel Butt)</h3>
+      <ul>
+        <li><strong>Domination:</strong> The control of one people by another; denial of self-determination.</li>
+        <li><strong>Cultural Imposition:</strong> Imposing the coloniser's culture, religion, language — justified through claims of racial/cultural superiority.</li>
+        <li><strong>Exploitation:</strong> Slave trade, misappropriation of natural resources, exploitative trade relations, introduction of capitalist production.</li>
+      </ul>
+
+      <h3>Major Postcolonial Theorists</h3>
+      <ul>
+        <li><strong>Edward Said</strong> — <em>Orientalism</em> (founding work of postcolonial theory, 1970s). The "Orient" is a Western construct.</li>
+        <li><strong>Homi K. Bhabha</strong> — "The Commitment to Theory." Concepts: hybridity, mimicry, ambivalence.</li>
+        <li><strong>Gayatri Chakravorty Spivak</strong> — "Can the Subaltern Speak?" Focus on displacement and the silenced "other."</li>
+        <li><strong>Frantz Fanon</strong> — <em>The Wretched of the Earth</em>. "Blackness" as a white construct. Colonial world as a world "cut in two."</li>
+      </ul>
+
+      <div class="divider"></div>
+      <h3>Answer Templates by Mark Type</h3>
+
+      <div class="answer-template">
+        <div class="answer-template-label">2 MARK ANSWER — Define or explain briefly</div>
+        <p><strong>E.g. "What is postcolonialism?"</strong><br>
+        Postcolonialism is the academic study of colonialism. According to Leela Gandhi, it is "a disciplinary project devoted to the academic task of revisiting, remembering, and crucially, interrogating the colonial past." It examines the cultural, political, and social legacies of colonisation.</p>
+      </div>
+
+      <div class="answer-template">
+        <div class="answer-template-label">6 MARK ANSWER — Explain with key concepts</div>
+        <p>Begin with definition → key concepts (abrogation/appropriation, otherness, hybridity) → give 2-3 examples from theory → brief conclusion. ~150–200 words.</p>
+      </div>
+
+      <div class="answer-template">
+        <div class="answer-template-label">10-15 MARK ANSWER — Full essay</div>
+        <p>Introduction (define postcolonialism, mention Leela Gandhi) → evolution of colonial literature (Stage 1, 2) → key features of postcolonial literature (abrogation, appropriation) → key concepts (otherness, hybridity, resistance) → major theorists → conclusion linking to African/Caribbean/Indian context. ~400–500 words.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: PARKER & STARKEY -->
+  <div class="section" id="parker">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-num">02</span>
+      <span class="section-title">Introduction — Parker & Starkey, Post Colonial Literatures: A New Casebook</span>
+      <span class="section-toggle">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="intro-box">
+        <p><strong>Authors:</strong> Michael Parker and Roger Starkey. <strong>Focus:</strong> Introduction to an anthology on postcolonial literature. Focuses on <em>African writing</em> in particular. The four writers they concentrate on: <strong>Chinua Achebe, Ngugi wa Thiong'o, Anita Desai, Derek Walcott</strong>.</p>
+      </div>
+
+      <div class="quote">
+        <p>"One single word makes a tremendous difference, that's why you can never be too sure what a word will do."</p>
+        <div class="quote-attr">— George Lamming, In The Castle of My Skin (opening epigraph used by Parker & Starkey)</div>
+      </div>
+
+      <h3>Core Argument of the Introduction</h3>
+      <p>The purpose of the volume is to examine postcolonial writers who are <strong>acutely conscious of the formative, political, and elusive power of language</strong>. Their work engages readers in complex cultural narratives, sharpening awareness of the inextricable relationship between language and politics.</p>
+      <ul>
+        <li>Language was used to <em>fix and enclose</em> the history of empire (coloniser's tool).</li>
+        <li>Language also has the <em>potential to unfold and address</em> the experience of the colonised (postcolonial tool).</li>
+        <li>Postcolonial literatures emerge from heterogeneous linguistic sources — indigenous languages that colonising languages tried to stifle.</li>
+      </ul>
+
+      <h3>African Literary Debate — Two Strands</h3>
+      <div class="marks-grid">
+        <div class="marks-card">
+          <div class="marks-card-header">Strand 1 — Essentialist/Revolutionary</div>
+          <div class="marks-card-body">Writers like <strong>Frantz Fanon, Chinweizu, Ngugi</strong>. Emphasise the <em>interconnectedness and uniqueness</em> of African literary and political discourse. African literature as an "autonomous entity" with its own traditions, models and norms — separate from European literature.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header blue">Strand 2 — Cultural Pluralism</div>
+          <div class="marks-card-body">Writers like <strong>Wole Soyinka</strong>. Stress the <em>plurality</em> of African cultural experience within a global context. African writer must look to the future — not be trapped in the colonial past.</div>
+        </div>
+      </div>
+
+      <h3>Key Theorists Parker & Starkey Discuss</h3>
+      <ul>
+        <li><strong>Matthew Arnold (1822–88):</strong> Seen as problematic. His idea of culture as a "moral crusade" — spreading "the best knowledge" — was actually Eurocentric cultural imperialism.</li>
+        <li><strong>Edward Said:</strong> The "culturally sanctioned habit of deploying large generalizations" in colonial discourse. Reality divided into collectives (races, types, colours) — each an evaluative interpretation, not a neutral designation.</li>
+        <li><strong>Frantz Fanon:</strong> "Blackness" as a white linguistic construct. Personality displacement was culturally induced. Africa had become a metonym for a new slavery. Argues for "reciprocal relativism of different cultures."</li>
+        <li><strong>Cheikh Anta Diop:</strong> Reclaimed African cultural centre — argued that literate African cultures of the Nile Valley taught writing to Greece and Rome.</li>
+      </ul>
+
+      <h3>The Four Writers — What Makes Them Postcolonial?</h3>
+      <table>
+        <tr><th>Writer</th><th>Country</th><th>Key Contribution</th></tr>
+        <tr><td><strong>Chinua Achebe</strong></td><td>Nigeria</td><td>Turned colonial legacy into fictional opportunity. Reconstructed African cultures. <em>Things Fall Apart</em> subverts Conrad's Africa.</td></tr>
+        <tr><td><strong>Ngugi wa Thiong'o</strong></td><td>Kenya</td><td>Gikuyu world. Argues African literature must be written in native languages. Chose to write in Gikuyu first.</td></tr>
+        <tr><td><strong>Anita Desai</strong></td><td>India</td><td>Textualises the Europeanised cosmopolis of the Indian middle classes. India as a construct.</td></tr>
+        <tr><td><strong>Derek Walcott</strong></td><td>Caribbean</td><td>Preoccupied with revisionary significations of the "New World." Rewrites Homer, Shakespeare in Caribbean terms.</td></tr>
+      </table>
+
+      <h3>The Role of Language</h3>
+      <p>Parker & Starkey argue that over centuries, vast regions of the world were dominated by "centering languages." Indigenous peoples were <em>disinherited</em>, placed within colonial discourse. In the 20th century, indigenous writers have had to <strong>create new languages and new narratives</strong> to grapple with their complex histories — to describe the "wrestling contradiction of being white in mind and black in body."</p>
+
+      <div class="quote">
+        <p>"It has only been with the advent of indigenous writers — beneficiaries and blenders of traditions — that these places, their societies and world-views have begun to be inscribed."</p>
+        <div class="quote-attr">— Parker & Starkey</div>
+      </div>
+
+      <h3>Postcolonial Literature's Defining Feature (Parker & Starkey's View)</h3>
+      <p>Postcolonial literatures are <strong>interpretive discourses</strong> that reshape the languages from which they arise. They disclose, to former colonising cultures, redefinitions of centralising literary, cultural, and political histories:</p>
+      <ul>
+        <li>The 'outsider' inside the text</li>
+        <li>The 'dispossessed' in possession of language</li>
+        <li>The 'alienated' decentering discourses of power</li>
+        <li>The 'disempowered' recentered in their own empowering texts</li>
+      </ul>
+
+      <div class="divider"></div>
+      <h3>Answer Templates</h3>
+
+      <div class="answer-template">
+        <div class="answer-template-label">10 MARK — Parker & Starkey define postcolonial literature in context of African writing</div>
+        <ul>
+          <li><strong>Intro:</strong> Parker & Starkey's New Casebook introduction focuses on the political power of language in postcolonial writing.</li>
+          <li><strong>Point 1:</strong> Language as both coloniser's tool (to "fix and enclose" empire) and the colonised's weapon (to "unfold and address" their experience).</li>
+          <li><strong>Point 2:</strong> Two strands of African literary thought — revolutionary aesthetics (Ngugi, Fanon, Chinweizu) vs. cultural pluralism (Soyinka).</li>
+          <li><strong>Point 3:</strong> The four writers they focus on — Achebe (Nigeria), Ngugi (Kenya), Desai (India), Walcott (Caribbean) — and why their work matters.</li>
+          <li><strong>Point 4:</strong> Postcolonial lit as interpretive discourse — the dispossessed gaining power through language.</li>
+          <li><strong>Conclusion:</strong> Since Edward Said's <em>Culture and Imperialism</em>, there has been a massive deconstruction of Western representation — these writers are central to that project.</li>
+        </ul>
+      </div>
+
+      <div class="answer-template">
+        <div class="answer-template-label">15 MARK — Parker & Starkey + Why Walcott and Desai are important</div>
+        <p>Add to the above: Walcott's rewriting of Shakespeare's <em>The Tempest</em> in Caribbean terms, his poem "Origins," his use of classical mythology. Desai's India as a construct — characters who are "doubly exiled" — cultural hybridity, cannot return "home." Use Bhabha's concept of hybridity to link.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: A TEMPEST -->
+  <div class="section" id="tempest">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-num">03</span>
+      <span class="section-title">A Tempest (Une Tempête) — Aimé Césaire (1969)</span>
+      <span class="section-toggle">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="intro-box">
+        <p><strong>Author:</strong> Aimé Césaire (1913–2008), born in Martinique (French Caribbean colony). A poet, playwright, politician, and key figure of the <strong>Négritude movement</strong>. <em>Une Tempête</em> (1969) is an adaptation of Shakespeare's <em>The Tempest</em> (1610) from a postcolonial perspective, set in the Caribbean. First performed at the Festival d'Hammamet, Tunisia.</p>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Martinique</span>
+        <span class="tag">Negritude</span>
+        <span class="tag">Adaptation</span>
+        <span class="tag">Caribbean</span>
+        <span class="tag">Anti-colonialism</span>
+        <span class="tag">Race</span>
+        <span class="tag">Freedom</span>
+      </div>
+
+      <h3>Shakespeare vs. Césaire — Key Differences</h3>
+      <table>
+        <tr><th>Shakespeare's The Tempest</th><th>Césaire's A Tempest</th></tr>
+        <tr><td>Prospero = benign, wise, sympathetic</td><td>Prospero = "prototypical colonizer," despot, totalitarian</td></tr>
+        <tr><td>Caliban = monstrous, ineducable, deserving of subjugation</td><td>Caliban = symbol of colonised people, hero, voice of resistance</td></tr>
+        <tr><td>Ariel = spirit servant, no racial dimension</td><td>Ariel = mulatto slave, represents gradualist/moderate approach to freedom</td></tr>
+        <tr><td>No mention of race</td><td>Prospero = white master, Caliban = Black slave</td></tr>
+        <tr><td>Set in a vague Mediterranean island</td><td>Set in the Caribbean</td></tr>
+        <tr><td>Colonialism unquestioned</td><td>Direct critique of European colonialism and imperialism</td></tr>
+        <tr><td>Caliban learns to speak and "profits" from it</td><td>Caliban uses language as resistance — insults Prospero with it</td></tr>
+      </table>
+
+      <h3>Characters</h3>
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-name">Prospero</div>
+          <div class="char-desc">White master. Represents the European coloniser — exploitative, controlling. Uses magic (power) to keep Caliban subjugated. Refuses to leave the island even when others depart.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-name">Caliban</div>
+          <div class="char-desc">Black slave. Symbol of the colonised. Demands freedom — his first word is "Uhuru" (Swahili for freedom). Cries: "Call me X." References Malcolm X. Represents armed/radical resistance.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-name">Ariel</div>
+          <div class="char-desc">Mulatto slave. Represents moderate, peaceful path to freedom. Believes in negotiation rather than rebellion. Contrast to Caliban's radical resistance.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-name">Master of Ceremonies</div>
+          <div class="char-desc">Opens the play. Assigns roles to actors. Represents the meta-theatrical device — the play-within-a-play — and the constructed nature of colonial narratives.</div>
+        </div>
+      </div>
+
+      <h3>Major Themes</h3>
+
+      <div class="marks-grid">
+        <div class="marks-card">
+          <div class="marks-card-header">Colonial Power & Domination</div>
+          <div class="marks-card-body">Prospero rules the island that is rightfully Caliban's. He uses his "magic" (representing European power — technology, language, law) to dominate. Caliban's island was taken from him — "This island's mine by Sycorax, my mother."</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header blue">Language as Oppression</div>
+          <div class="marks-card-body">Caliban was taught Prospero's language — now uses it to curse and resist. Language becomes a site of liberation. "You taught me language, and my profit on't / Is I know how to curse." Appropriation in practice.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header gold">Identity & Negritude</div>
+          <div class="marks-card-body">Caliban refuses Prospero's name: "Call me X. That would be best. Like a man without a name. Or, to be more precise, a man whose name has been stolen." Direct allusion to Malcolm X and the stolen African identity.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header">Freedom & Resistance</div>
+          <div class="marks-card-body">Caliban's first word: "Uhuru!" (Freedom). He represents armed, uncompromising resistance. Two paths to freedom: Caliban's radical resistance vs. Ariel's peaceful negotiation — both representing real political positions in decolonisation movements.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header blue">Race & Racism</div>
+          <div class="marks-card-body">Prospero explicitly favours Ferdinand (same race/rank) over Caliban for manual labour. Racial hierarchy is not subtext — it's explicit. The coloniser's "civilising mission" is exposed as a racial project.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header gold">Decolonisation of the Canon</div>
+          <div class="marks-card-body">Césaire takes Shakespeare — the ultimate symbol of the Western literary canon — and rewrites it from the colonised's point of view. This is <em>appropriation</em> in action. As he said: "When the work was done, I realized there was not much Shakespeare left."</div>
+        </div>
+      </div>
+
+      <h3>The Role of the Master of Ceremonies</h3>
+      <p>Unlike Shakespeare's play, <em>A Tempest</em> opens with a <strong>Master of Ceremonies</strong> who assigns roles to the actors. This meta-theatrical device highlights that colonialism itself is a kind of performance — roles are imposed, identities assigned. It questions the naturalness of the colonial order.</p>
+
+      <h3>The Ending — Prospero Stays</h3>
+      <p>In Shakespeare, Prospero leaves the island and returns to Europe. In Césaire's version, <strong>Prospero stays behind</strong>, even after everyone else leaves. Caliban walks free. This reversal is crucial: Prospero cannot let go of colonial power. He is <em>trapped</em> by colonialism just as Caliban was — the coloniser cannot exist without the colony.</p>
+
+      <div class="quote">
+        <p>"A Tempest is the point of view of the loser (Caliban), not that of Prospero, the viewpoint of the colonized, not that of the colonizer. It is the reversal that appeals to me."</p>
+        <div class="quote-attr">— Aimé Césaire, interview in Callaloo</div>
+      </div>
+
+      <div class="divider"></div>
+      <h3>Answer Templates</h3>
+
+      <div class="answer-template">
+        <div class="answer-template-label">2 MARK — Role of Master of Ceremonies</div>
+        <p>The Master of Ceremonies in Césaire's <em>A Tempest</em> opens the play by assigning roles to the actors. This meta-theatrical device serves as a critique of colonialism — suggesting that the roles of master and slave, coloniser and colonised, are not natural but are <em>assigned</em> and performed. It exposes the constructed nature of colonial power hierarchies.</p>
+      </div>
+
+      <div class="answer-template">
+        <div class="answer-template-label">10 MARK — Analyse the reimagining of The Tempest as a critique of European colonialism</div>
+        <ul>
+          <li><strong>Introduction:</strong> Context — Césaire from Martinique, Négritude movement, 1969 adaptation.</li>
+          <li><strong>Reversal of the gaze:</strong> Shakespeare's sympathetic Prospero becomes Césaire's "prototypical colonizer." Caliban, the monster, becomes the hero.</li>
+          <li><strong>Race made explicit:</strong> Prospero = white, Caliban = Black slave, Ariel = mulatto. What Shakespeare left implicit, Césaire makes central.</li>
+          <li><strong>Language as resistance:</strong> "Call me X" — name as stolen identity. Caliban uses the coloniser's language to curse and rebel (appropriation).</li>
+          <li><strong>Caliban's opening word — "Uhuru!"</strong> — establishes freedom as the play's driving force.</li>
+          <li><strong>Two paths to liberation:</strong> Caliban (armed resistance) vs. Ariel (peaceful negotiation).</li>
+          <li><strong>The ending:</strong> Prospero stays — cannot escape colonialism. Caliban walks free.</li>
+          <li><strong>Conclusion:</strong> The play is a subversive classic — it uses the Western canon against itself.</li>
+        </ul>
+      </div>
+
+      <div class="answer-template">
+        <div class="answer-template-label">15 MARK — Full essay on A Tempest as postcolonial text</div>
+        <p>Expand the 10-mark points. Add: the Négritude context (Césaire's poem <em>Notebook of a Return to the Native Land</em>), connection to Fanon's idea of the colonised reclaiming their humanity, the role of the Master of Ceremonies as meta-theatrical device, how Césaire "demythifies" Prospero. Link to Parker & Starkey's argument about language — Caliban practices both abrogation (rejecting Prospero's norms) and appropriation (using the master's language against him). Conclude: a "classic subversive text of postcolonialism" because it rewrites the Western literary canon from within.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: THE RIVER BETWEEN -->
+  <div class="section" id="river">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-num">04</span>
+      <span class="section-title">The River Between — Ngũgĩ wa Thiong'o (1965)</span>
+      <span class="section-toggle">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="intro-box">
+        <p><strong>Author:</strong> Ngũgĩ wa Thiong'o (Kenya, born 1938). First novel written, second published (1965). Set in the <strong>Gikuyu highlands of Kenya, early 1930s</strong>. Two villages — <strong>Kameno</strong> (traditional) and <strong>Makuyu</strong> (Christian/converted) — divided by the <strong>Honia river</strong>. The novel is Ngugi's subtlest anticolonial work, exploring how colonialism fractures communities from within.</p>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Kenya</span>
+        <span class="tag">Gikuyu</span>
+        <span class="tag">Mission education</span>
+        <span class="tag">Circumcision</span>
+        <span class="tag">Tradition vs Modernity</span>
+        <span class="tag">Identity</span>
+        <span class="tag">Unity</span>
+      </div>
+
+      <h3>Plot Summary</h3>
+      <ul>
+        <li>Two Gikuyu villages: <strong>Kameno</strong> (traditional beliefs) and <strong>Makuyu</strong> (converted to Christianity, led by pastor <strong>Joshua</strong>).</li>
+        <li><strong>Waiyaki</strong> — son of elder <strong>Chege</strong>, believed to be a prophesied leader. Sent to mission school to learn the "white man's ways" but not to abandon his own people's beliefs.</li>
+        <li><strong>Muthoni</strong> — Joshua's daughter — chooses to be circumcised despite her Christian father's opposition. Dies from complications. Her death symbolises the deadly clash of tradition and modernity.</li>
+        <li><strong>Nyambura</strong> — Muthoni's sister — falls in love with Waiyaki. Their Romeo-and-Juliet romance crosses the religious-cultural divide.</li>
+        <li>Waiyaki builds schools to educate his people but is ultimately betrayed by political rivals (<strong>Kabonyi</strong>). He is accused of betraying the tribe by loving an uncircumcised woman.</li>
+        <li><strong>Ending:</strong> Waiyaki and Nyambura are taken away by the Kiama (traditional council) — their fate left ambiguous but deeply tragic.</li>
+      </ul>
+
+      <h3>Characters</h3>
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-name">Waiyaki</div>
+          <div class="char-desc">The protagonist. A visionary leader who believes education can unite the two villages. Represents the educated, hybrid African — torn between tradition and modernity. Cannot fully satisfy either world.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-name">Muthoni</div>
+          <div class="char-desc">Joshua's daughter who wants to be circumcised — to be "both Christian and Gikuyu." Her death shows the impossibility of bridging both worlds under colonial pressure. She is the novel's most tragic figure.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-name">Joshua</div>
+          <div class="char-desc">Christian convert pastor. Rigid, unbending. Represents the colonised who have completely internalised the coloniser's values. Rejects his own culture wholesale.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-name">Chege</div>
+          <div class="char-desc">Waiyaki's father. Elder and seer. Tells Waiyaki to learn the "white man's secret" (education) but not to betray the tribe. Embodies the possibility of selective engagement with the colonial system.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-name">Nyambura</div>
+          <div class="char-desc">Joshua's uncircumcised daughter. Falls in love with Waiyaki. Represents the possibility of love across division — but that love becomes a source of tragedy.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-name">Kabonyi</div>
+          <div class="char-desc">Waiyaki's political rival. Uses tradition as a weapon — turns the Kiama against Waiyaki. Represents opportunistic nationalism that destroys its own heroes.</div>
+        </div>
+      </div>
+
+      <h3>Key Themes</h3>
+
+      <div class="marks-grid">
+        <div class="marks-card">
+          <div class="marks-card-header">Colonial Education & Identity</div>
+          <div class="marks-card-body">Colonial education (mission schools) imposed Western values, threatening native traditions. Waiyaki represents the <em>hybrid intellectual</em> produced by colonial schools — educated in the West, but belonging neither fully to the West nor to his own culture. "Lord Macaulay's education manifesto" produced a "dependent class of native intellectuals."</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header blue">Circumcision as Cultural Resistance</div>
+          <div class="marks-card-body">Circumcision is central to Gikuyu identity — a rite of passage, a political and cultural declaration. When colonial missionaries tried to abolish it, Gikuyu women <em>fought back</em> to preserve it. Muthoni's decision to be circumcised despite being a pastor's daughter is an act of cultural resistance and self-determination. It is "central and universal to Gikuyu identity."</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header gold">Tradition vs. Modernity / Christianity vs. Gikuyu Culture</div>
+          <div class="marks-card-body">The Honia river symbolises both division and unity. The two villages represent two responses to colonialism: full rejection of tradition (Joshua/Makuyu) vs. fierce preservation (Kameno/Kiama). Waiyaki seeks a middle path — education without cultural betrayal — but fails.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header">Unity & Division</div>
+          <div class="marks-card-body">The primary theme: the rift within the Gikuyu community caused by colonialism. Colonialism succeeds not just by force but by dividing communities internally — turning Gikuyu against Gikuyu. Waiyaki's dream of unity is destroyed by internal politics.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header blue">The "White Clothes like Butterflies"</div>
+          <div class="marks-card-body">White people and missionaries in the novel are described as wearing "clothes like butterflies." Two reasons: (1) their clothes flutter in the wind, making them look like butterflies; (2) the imagery suggests they are <em>alien</em>, decorative, and unrooted — they do not truly belong to the land, unlike the Gikuyu.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header gold">Historical Inevitability</div>
+          <div class="marks-card-body">"The River Between is a novel about the inevitability of historical change which no clock can turn back." The colonial encounter has irrevocably changed the Gikuyu world. Even Waiyaki's heroic efforts cannot restore the pre-colonial state — the community must find a new way forward.</div>
+        </div>
+      </div>
+
+      <h3>Symbolism</h3>
+      <ul>
+        <li><strong>The Honia River:</strong> Honia means "cure" or "bring back to life." The river both divides and unites the two villages — it sustains both communities, yet they are in conflict. Represents the shared African heritage that colonialism fractures.</li>
+        <li><strong>Kameno vs. Makuyu:</strong> Two ridges, two worldviews. Kameno = pre-colonial tradition; Makuyu = colonial Christianity. Both are necessary — neither is sufficient alone.</li>
+        <li><strong>Circumcision:</strong> Not merely a physical ritual — it is identity, cultural continuity, and political resistance.</li>
+        <li><strong>Waiyaki's Schools:</strong> Education as the path to freedom — learning the coloniser's tools without abandoning African identity.</li>
+      </ul>
+
+      <h3>Ngugi's Stance on Language (Relevant to Exam)</h3>
+      <p>Although <em>The River Between</em> was written in English, Ngugi later came to believe that African literature must be written in African languages. He wrote <em>Devil on the Cross</em> in Gikuyu (1980) while in prison. The act of writing in the coloniser's language — as the novel itself demonstrates — is itself a form of cultural compromise.</p>
+
+      <div class="divider"></div>
+      <h3>Answer Templates</h3>
+
+      <div class="answer-template">
+        <div class="answer-template-label">2 MARK — Why are white people described as wearing "clothes like butterflies"?</div>
+        <p>In <em>The River Between</em>, white missionaries and colonisers are described wearing "clothes like butterflies" for two reasons: first, their garments flutter in the wind, creating a visual resemblance to butterflies; and second, the image marks them as <em>alien</em> to the landscape — decorative, transitory creatures who do not truly belong to the African soil the way the Gikuyu do.</p>
+      </div>
+
+      <div class="answer-template">
+        <div class="answer-template-label">6 MARK — Circumcision as central concern</div>
+        <p>Introduce circumcision as a Gikuyu rite of passage → it is a political, cultural, and identity marker, "central and universal to Gikuyu identity" → missionary opposition to it = colonial cultural imperialism → Muthoni's choice shows individual and communal resistance → her death shows the deadly stakes of cultural collision → the debate becomes the novel's central conflict → conclusion: circumcision is not merely a body ritual but a battleground for cultural survival.</p>
+      </div>
+
+      <div class="answer-template">
+        <div class="answer-template-label">10 MARK — Role of colonial education in shaping indigenous identity</div>
+        <ul>
+          <li><strong>Intro:</strong> The River Between shows how colonial education was both a threat to and a tool for indigenous identity.</li>
+          <li><strong>Chege's instruction:</strong> Learn the "white man's secret" (education) but do not betray the tribe. Education as a double-edged sword.</li>
+          <li><strong>Mission schools:</strong> Imposed Western values — banned circumcision, Christianity replaced indigenous spirituality. Created a "dependent class" of hybrid intellectuals.</li>
+          <li><strong>Waiyaki's response:</strong> Opens his own schools — seeks to use education for Gikuyu liberation, not alienation. His schools become a symbol of cultural resistance.</li>
+          <li><strong>Tragedy:</strong> Waiyaki is too educated for the traditionalists, too traditional for the colonisers. He is destroyed by the same division colonialism created.</li>
+          <li><strong>Ngugi's message:</strong> Colonial education shapes identity by creating hybridity — neither fully African nor Western — which becomes a source of both strength and tragedy.</li>
+          <li><strong>Conclusion:</strong> The novel shows historical change is inevitable — but the path forward must be chosen by the community, not imposed by the coloniser.</li>
+        </ul>
+      </div>
+
+      <div class="answer-template">
+        <div class="answer-template-label">15 MARK — "A novel about historical inevitability no clock can turn back"</div>
+        <p>Use all the above + add: the Romeo-and-Juliet parallel (Waiyaki and Nyambura's love across the divide), Kabonyi's role as antagonist who weaponises tradition, the Kiama's betrayal, Ngugi's own later political stance (writing in Gikuyu, imprisonment). The novel does not advocate for a return to the pre-colonial past — it shows that is impossible. Instead it argues for a new synthesis — but also shows how colonial division prevents that synthesis from being achieved. Waiyaki is a tragic hero in the Aristotelian sense: his very gifts (vision, education, love) become his downfall.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: BATTLE OF ALGIERS -->
+  <div class="section" id="algiers">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-num">05</span>
+      <span class="section-title">The Battle of Algiers — Gillo Pontecorvo (1966)</span>
+      <span class="section-toggle">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="intro-box">
+        <p><strong>Director:</strong> Gillo Pontecorvo (Italian). <strong>Year:</strong> 1966. <strong>Co-produced with:</strong> the Algerian FLN (National Liberation Front) government. <strong>Historical basis:</strong> The Algerian War of Independence (1954–1962). A black-and-white film shot in documentary style — no actual documentary footage was used, yet it looks like newsreel. <strong>Theme:</strong> Algeria's struggle for independence from French colonial rule.</p>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Algeria</span>
+        <span class="tag">French colonialism</span>
+        <span class="tag">FLN</span>
+        <span class="tag">Independence</span>
+        <span class="tag">Resistance</span>
+        <span class="tag">Torture</span>
+        <span class="tag">Documentary style</span>
+      </div>
+
+      <h3>Historical Context</h3>
+      <p>France colonised Algeria in 1830. By the 1950s, Algeria had a large French settler population (the <em>pieds-noirs</em>) alongside the native Algerian Muslim majority. The <strong>FLN</strong> (Front de Libération Nationale) launched an armed independence struggle in 1954. The French military responded with extreme brutality, including systematic torture. Algeria gained independence in 1962. The film focuses on events in the <em>Casbah of Algiers</em> between 1954–1957.</p>
+
+      <h3>Plot Overview</h3>
+      <ul>
+        <li>Opens in 1957: French paratroopers have nearly crushed the FLN in Algiers.</li>
+        <li>Flashes back to 1954: Shows how <strong>Ali La Pointe</strong>, a petty criminal, is radicalised and becomes a key FLN commander.</li>
+        <li>The FLN grows in the Casbah — guerrilla tactics, bombings in the French quarter.</li>
+        <li>France sends <strong>Colonel Mathieu</strong> with paratroopers. He systematically dismantles the FLN network using torture and informants.</li>
+        <li>FLN leadership is destroyed — the "Battle of Algiers" is lost. But the epilogue shows the 1960 popular uprising that leads to independence in 1962.</li>
+        <li><strong>Key quote (Ben M'Hidi):</strong> "It's hard to start a revolution. Even harder to continue it. And hardest of all to win it. But it's only afterwards, when we have won, that the true difficulties begin."</li>
+      </ul>
+
+      <h3>Key Characters</h3>
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-name">Ali La Pointe</div>
+          <div class="char-desc">Former street criminal who becomes a committed FLN fighter. Like Malcolm X — a radicalised individual who finds purpose in the liberation struggle. Represents the Algerian masses.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-name">Colonel Mathieu</div>
+          <div class="char-desc">French paratrooper commander. Brilliant, pragmatic, morally complex. Uses torture openly, justifying it as military necessity. His statements are the film's most powerful critique of colonialism.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-name">Ben M'Hidi</div>
+          <div class="char-desc">Senior FLN leader. Captured by Mathieu. His calm dignity in captivity is a moral counterpoint to French brutality. His famous speech about the difficulties of revolution remains iconic.</div>
+        </div>
+        <div class="char-card">
+          <div class="char-name">Jaffar (Yacef)</div>
+          <div class="char-desc">FLN commander in the Casbah. Played by the real revolutionary Saadi Yacef, who co-produced the film. Represents the FLN's tactical organisation.</div>
+        </div>
+      </div>
+
+      <h3>How the Film Portrays Resistance and Colonial Violence</h3>
+
+      <div class="marks-grid">
+        <div class="marks-card">
+          <div class="marks-card-header">The Casbah as Space of Resistance</div>
+          <div class="marks-card-body">The narrow winding alleyways of the Casbah (Algerian quarter) vs. the wide boulevards of the European quarter. Fanon described the colonial world as "cut in two." The Casbah becomes a fortress of resistance — its labyrinthine layout protects the FLN. Space itself is political.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header blue">Bombings — The Moral Complexity</div>
+          <div class="marks-card-body">Three Algerian women disguise themselves as European women and plant bombs in cafes and public places. Pontecorvo shows their humanity before and after — not glorifying the violence but not flinching from it either. The film refuses easy moral judgement.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header gold">Colonel Mathieu — Critique of Colonialism through the Coloniser</div>
+          <div class="marks-card-body">Mathieu's statements become the film's most damning critique of colonialism. He asks: "Should we remain in Algeria? If yes, then you must accept all the necessary consequences." His honesty about torture exposes the impossibility of "benevolent" colonialism. The brutality <em>is</em> the system.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header">How to Win a Battle, Lose the War of Ideas</div>
+          <div class="marks-card-body">The film's key contradiction: France wins the Battle of Algiers militarily — torture works to destroy the FLN network. But the popular uprising of 1960 shows that military victory cannot destroy a people's will for independence. "How to win a battle against terrorism and lose the battle of ideas."</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header blue">Documentary Aesthetic</div>
+          <div class="marks-card-body">Shot in black-and-white, using non-actors alongside actors, on location in Algiers. Mimics newsreel footage. This "dictatorship of truth" (Pontecorvo's phrase) gives the film its moral weight — it feels like witnessing history, not watching a film.</div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header gold">The General Strike</div>
+          <div class="marks-card-body">The FLN calls a general strike. Mathieu breaks it with paratroopers. This shows how colonial power suppresses not just armed resistance but civil, nonviolent resistance too — making violent revolution seem the only path.</div>
+        </div>
+      </div>
+
+      <h3>Mathieu's Statements as Critique of Colonialism</h3>
+      <p>Colonel Mathieu's statements are among the film's most important devices. He admits freely to using torture, and when journalists ask, he turns the question back: <em>"Should we remain in Algeria? If yes, then you must accept all the necessary consequences."</em> This forces the viewer — and France — to confront the moral cost of colonialism. A former French Resistance fighter, Mathieu has become the very kind of occupier he once fought.</p>
+      <p>This is the film's central irony and its most powerful critique: the coloniser who fought Nazi occupation now <em>is</em> the occupier. The methods of colonialism are identical to the methods of fascism — the only difference is who holds power.</p>
+
+      <h3>The Ending — Victory from Defeat</h3>
+      <p>The FLN is destroyed in Algiers by 1957. Mathieu declares victory. But the film's epilogue shows the spontaneous popular uprising of 1960 — women ululating, crowds marching despite French soldiers, the Algerian flag raised. Independence followed in 1962. The message: you cannot defeat a people's will to be free by crushing their leadership. The masses will rise.</p>
+
+      <h3>Film as Postcolonial Text</h3>
+      <p>The Battle of Algiers is significant as a postcolonial text because:</p>
+      <ul>
+        <li>It was co-produced by the Algerian government — the colonised telling their own story.</li>
+        <li>It presents the Algerian perspective as central, not marginal.</li>
+        <li>It refuses to romanticise either side — showing both Algerian bombings and French torture with equal unflinching honesty.</li>
+        <li>It connects to Fanon's ideas about colonial violence and the necessity of anti-colonial violence.</li>
+        <li>It remains relevant to contemporary discussions of occupation, terrorism, and resistance.</li>
+      </ul>
+
+      <div class="divider"></div>
+      <h3>Answer Templates</h3>
+
+      <div class="answer-template">
+        <div class="answer-template-label">2 MARK — How does Colonel Mathieu's statement become a critique of colonialism?</div>
+        <p>Colonel Mathieu in <em>The Battle of Algiers</em> openly admits to using torture, then asks: "Should we remain in Algeria? If yes, then you must accept all the necessary consequences." This blunt statement becomes a damning critique of colonialism: it strips away all pretence of a "civilising mission" and reveals that colonial power is fundamentally maintained through violence and brutality. Mathieu's honesty exposes what colonialism really is.</p>
+      </div>
+
+      <div class="answer-template">
+        <div class="answer-template-label">6 MARK — How the film portrays Algerian struggle for independence</div>
+        <p>Intro (context, 1954–62 war) → Ali La Pointe as representative of the masses → the Casbah as a space of resistance (Fanon's "world cut in two") → FLN guerrilla tactics — bombings and general strike → French repression — torture, paratroopers → Mathieu's statements expose colonialism's true face → the epilogue — defeat becomes the seed of final victory → conclusion: the film shows resistance is ultimately about collective will, not military tactics.</p>
+      </div>
+
+      <div class="answer-template">
+        <div class="answer-template-label">10 MARK — "How to win a battle against terrorism and lose the battle of ideas" — Discuss</div>
+        <ul>
+          <li><strong>Intro:</strong> The Battle of Algiers as a political film about colonial violence and resistance.</li>
+          <li><strong>Military victory:</strong> Mathieu successfully destroys the FLN network through systematic torture and intelligence. The Battle of Algiers is "won" by France in 1957.</li>
+          <li><strong>The "battle of ideas" lost:</strong> Torture delegitimises French claims to civilisation. When journalists ask about torture, Mathieu's candid admission becomes propaganda for the Algerian cause worldwide.</li>
+          <li><strong>The mass uprising:</strong> 1960 epilogue — the Algerian people rise without FLN leadership. This proves that colonial power cannot destroy a people's collective consciousness.</li>
+          <li><strong>Ben M'Hidi's words:</strong> "It's only afterwards, when we have won, that the true difficulties begin" — suggests liberation is not the end of struggle.</li>
+          <li><strong>Fanon connection:</strong> Colonial violence is self-defeating — it radicalises the colonised further. Every act of torture creates more resistance.</li>
+          <li><strong>Conclusion:</strong> The film argues that colonialism cannot survive morally — it wins battles but loses the war of historical legitimacy.</li>
+        </ul>
+      </div>
+
+      <div class="answer-template">
+        <div class="answer-template-label">15 MARK — Full essay on resistance and colonial violence in The Battle of Algiers</div>
+        <p>Expand the above with: the documentary style as a political statement ("dictatorship of truth"), the space of the Casbah vs. the European quarter (Fanon), the three women bombers (moral complexity, the costs of resistance), the general strike sequence (non-violent resistance also suppressed), Mathieu as a former French Resistance fighter now acting as occupier (the ultimate irony), the film's enduring relevance, connect to postcolonial theory — Fanon's <em>The Wretched of the Earth</em> (violence as necessary for the colonised to reclaim humanity), conclude with how the film itself is an act of postcolonial counter-narrative — the FLN co-produced it, giving the colonised authorial control over their own story.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM TIPS -->
+  <div class="section" id="tips">
+    <div class="section-header" onclick="toggle(this)">
+      <span class="section-num">📌</span>
+      <span class="section-title">Exam Strategy & Cross-Textual Connections</span>
+      <span class="section-toggle">▼</span>
+    </div>
+    <div class="section-body">
+
+      <h3>If a Question Repeats Across Parts</h3>
+      <p>Since your portions are limited (5 texts), expect the same texts to appear in Part A (15 marks), Part B (10 marks), and sometimes in multiple questions. Strategy:</p>
+      <ul>
+        <li>For <strong>15 marks</strong>: Full essay — intro + 4–5 points + examples + conclusion. ~500 words.</li>
+        <li>For <strong>10 marks</strong>: Same structure, fewer points, shorter examples. ~300–350 words.</li>
+        <li>For <strong>6 marks</strong>: 3 key points, brief examples. ~200 words.</li>
+        <li>For <strong>2 marks</strong>: 2–3 sentences. Define + one example.</li>
+      </ul>
+
+      <h3>Likely Questions — Based on Both Papers Provided</h3>
+      <div class="marks-grid">
+        <div class="marks-card">
+          <div class="marks-card-header">Part A (15 marks) — Most Likely</div>
+          <div class="marks-card-body">
+            <ul>
+              <li>Colonial education & identity in <em>The River Between</em></li>
+              <li>Reimagining of <em>The Tempest</em> in Césaire's <em>A Tempest</em> as critique of colonialism</li>
+              <li><em>Battle of Algiers</em> — resistance and colonial violence</li>
+              <li>Parker & Starkey on postcolonial literature in African context</li>
+            </ul>
+          </div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header blue">Part B (10 marks) — Most Likely</div>
+          <div class="marks-card-body">
+            <ul>
+              <li>Parker & Starkey's definition of postcolonial literature</li>
+              <li>Battle of Algiers — portrayal of Algerian independence struggle</li>
+              <li>Caliban's role in A Tempest</li>
+              <li>Circumcision in <em>The River Between</em></li>
+              <li>Mathieu's statements as critique of colonialism</li>
+            </ul>
+          </div>
+        </div>
+        <div class="marks-card">
+          <div class="marks-card-header gold">2 Mark Quick Hits</div>
+          <div class="marks-card-body">
+            <ul>
+              <li>Role of Master of Ceremonies (A Tempest)</li>
+              <li>Two themes of "Redemption Song" (if in paper — Bob Marley)</li>
+              <li>Clothes like butterflies (River Between)</li>
+              <li>Mathieu's brutal statements (Algiers)</li>
+              <li>Lee Maracle's "War" solution (if asked)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>Key Quotes to Memorise</h3>
+      <ul>
+        <li><strong>Leela Gandhi:</strong> "A disciplinary project devoted to the academic task of revisiting, remembering, and crucially, interrogating the colonial past." (Definition of postcolonialism)</li>
+        <li><strong>Raja Rao (on appropriation):</strong> "To convey in a language that is not one's own the spirit that is one's own."</li>
+        <li><strong>Caliban (A Tempest):</strong> "Call me X. That would be best. Like a man without a name. Or, to be more precise, a man whose name has been stolen."</li>
+        <li><strong>Caliban's first word:</strong> "Uhuru!" (Swahili for freedom)</li>
+        <li><strong>Césaire on his play:</strong> "The point of view of the loser (Caliban), not that of Prospero."</li>
+        <li><strong>Ben M'Hidi (Algiers):</strong> "It's hard to start a revolution. Even harder to continue it."</li>
+        <li><strong>Mathieu (Algiers):</strong> "Should we remain in Algeria? If yes, then you must accept all the necessary consequences."</li>
+        <li><strong>Parker & Starkey opening:</strong> "One single word makes a tremendous difference." (Lamming)</li>
+        <li><strong>Ngugi (Decolonising the Mind):</strong> "Africa needs back its economy, its politics, its culture, its languages and all its patriotic writers."</li>
+      </ul>
+
+      <h3>Theoretical Connectors — Use These Across Questions</h3>
+      <table>
+        <tr><th>Concept</th><th>Theorist</th><th>Apply to…</th></tr>
+        <tr><td>Abrogation</td><td>Ashcroft et al.</td><td>Caliban's refusal of Prospero's norms; Ngugi's Gikuyu</td></tr>
+        <tr><td>Appropriation</td><td>Ashcroft / Raja Rao</td><td>Caliban using English to curse; Ngugi's schools</td></tr>
+        <tr><td>Otherness / Manichean allegory</td><td>Abdul Jan Mohamed</td><td>Algerian "terrorists" vs. French "civilisers"</td></tr>
+        <tr><td>Colonial world "cut in two"</td><td>Frantz Fanon</td><td>The Casbah vs. European quarter (Algiers)</td></tr>
+        <tr><td>Hybridity / double consciousness</td><td>Homi Bhabha</td><td>Waiyaki (River Between); Ariel (A Tempest)</td></tr>
+        <tr><td>Violence as reclaiming humanity</td><td>Fanon</td><td>Battle of Algiers; Caliban's resistance</td></tr>
+        <tr><td>The power of naming</td><td>Various</td><td>Caliban's "Call me X"; Gikuyu vs. Christian names</td></tr>
+      </table>
+
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // Set dark mode by default
+  document.documentElement.setAttribute('data-theme', 'dark');
+  document.getElementById('themeBtn').textContent = '☀ Light Mode';
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.setAttribute('data-theme', 'light');
+      btn.textContent = '🌙 Dark Mode';
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      btn.textContent = '☀ Light Mode';
+    }
+  }
+
+  function toggle(headerEl) {
+    const body = headerEl.nextElementSibling;
+    const arrow = headerEl.querySelector('.section-toggle');
+    if (body.classList.contains('collapsed')) {
+      body.classList.remove('collapsed');
+      arrow.textContent = '▼';
+    } else {
+      body.classList.add('collapsed');
+      arrow.textContent = '▶';
+    }
+  }
+</script>
+
+</body>
+</html>
